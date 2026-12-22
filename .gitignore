@@ -1,0 +1,16 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local reference documents and external skill comparisons (not part of the published skill)
+*.pdf
+RTL 代码规范*.md
+_external_skills/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
