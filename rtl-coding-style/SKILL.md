@@ -71,9 +71,16 @@ for Bad vs. Good examples):
      avoid `data0`/`con1`).
    - Submodule instances: `u_<name>` or `u_<name>_0`, `u_<name>_1` (0-based).
 5. **Prefer clear priority branches (`CLK-12`)**
-   - Prefer nested `if` blocks when they make priority and conditions clearer.
-     `else if` is legal Verilog and may be used when it clearly expresses a
-     single priority chain.
+   - In procedural `always` blocks, express a priority chain by nesting the
+     next `if` inside the preceding `else` branch; `else if` remains legal
+     Verilog, but nested `if...else` is the team-preferred style. Do not use
+     independent runtime `if` statements on the same target when conditions
+     can overlap and priority is intended.
+   - In a `generate` block, parameter conditions are resolved during
+     elaboration rather than at runtime. Independent `generate-if` branches
+     are allowed only when their conditions are mutually exclusive, complete,
+     and cannot create multiple drivers. Nested `if...else` remains preferred
+     when it makes the static alternatives clearer.
 6. **Formatting & declaration order (`FMT-08`..`FMT-15`)**
    - Spaces only (4-space indent); NEVER use Tab characters.
    - One statement per line; target <= 80 characters per line.

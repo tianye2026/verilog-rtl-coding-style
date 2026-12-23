@@ -150,7 +150,7 @@ Severity levels:
 | `CLK-09` | MUST | Write clock edges explicitly as `posedge <clk_name>` or `negedge <clk_name>`. |
 | `CLK-10` | MUST | Assert reset asynchronously and synchronize release upstream for each receiving clock domain. Document the input contract and verify the reset source at integration. |
 | `CLK-11` | MUST | Never reference multiple reset signals in the same `always` block. |
-| `CLK-12` | SHALL | Prefer nested `if` blocks when they make priority clearer. `else if` is legal and may be used for a clear single priority chain; do not use independent `if` statements when their conditions can overlap and priority is intended. |
+| `CLK-12` | SHALL | In procedural `always` blocks, express priority with nested `if...else` blocks when they make the hierarchy clearer. `else if` remains legal but is not the team-preferred style. Each combinational path must remain complete. Independent runtime `if` statements are forbidden when conditions can overlap and priority is intended. In `generate`, independent parameter branches are allowed only when conditions are mutually exclusive, complete, and single-driver safe; nested `if...else` is preferred for clarity. |
 
 ---
 

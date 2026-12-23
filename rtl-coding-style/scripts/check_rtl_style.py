@@ -98,7 +98,7 @@ MANUAL_OR_EDA_RULES: Dict[str, str] = {
     "CLK-09": "Explicit posedge/negedge clock syntax",
     "CLK-10": "Async reset with synchronous release strategy",
     "CLK-11": "No multiple resets in one always block",
-    "CLK-12": "Prefer clear priority branches; avoid overlapping independent if statements",
+    "CLK-12": "Prefer nested if...else in always (else if legal, no overlapping independent if); static mutually exclusive generate-if only",
     "DFT-01": "No clock/reset routed to DFF D-pin",
     "IP-01..08": "IP register offset map, 4KB grain, filelists, SRAM wrappers & TP hazard",
     "HRD-01..06": "Harden registered I/O, no sync dual clocks, parameter-free top",

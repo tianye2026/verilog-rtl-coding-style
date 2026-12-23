@@ -80,7 +80,7 @@ class StyleTests(unittest.TestCase):
             [],
         )
 
-    def test_else_if_is_legal(self):
+    def test_else_if_is_legal_but_not_preferred(self):
         self.assertEqual(
             findings("always @ * begin\n"
                      "    if (a == 1'b1) begin\n"
@@ -91,6 +91,24 @@ class StyleTests(unittest.TestCase):
                      "    end\n"
                      "    else begin\n"
                      "        y = 1'b0;\n"
+                     "    end\n"
+                     "end"),
+            [],
+        )
+
+    def test_nested_priority_chain_is_the_team_style(self):
+        self.assertEqual(
+            findings("always @ * begin\n"
+                     "    if (a == 1'b1) begin\n"
+                     "        y = a;\n"
+                     "    end\n"
+                     "    else begin\n"
+                     "        if (b == 1'b1) begin\n"
+                     "            y = b;\n"
+                     "        end\n"
+                     "        else begin\n"
+                     "            y = 1'b0;\n"
+                     "        end\n"
                      "    end\n"
                      "end"),
             [],

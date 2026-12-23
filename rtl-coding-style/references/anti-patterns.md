@@ -13,19 +13,26 @@ if (cond_b == 1'b1) begin
     sig_out <= val_b;
 end
 
-// GOOD: one clear priority chain
+// GOOD: one clear priority chain with explicit nesting
 if (cond_a == 1'b1) begin
     sig_out <= val_a;
 end
-else if (cond_b == 1'b1) begin
-    sig_out <= val_b;
-end
 else begin
-    sig_out <= default_value;
+    if (cond_b == 1'b1) begin
+        sig_out <= val_b;
+    end
+    else begin
+        sig_out <= default_value;
+    end
 end
 ```
 
-`else if` is legal when it expresses this single priority chain. Nested `if` is also acceptable when it reads more clearly.
+Prefer not to use `else if` in procedural RTL. Put the next condition inside the
+preceding `else` branch so each priority level is explicit. A `generate` block
+is different: its parameter conditions are resolved during elaboration.
+Independent `generate-if` branches are acceptable only when they are mutually
+exclusive, complete, and cannot drive the same signal from more than one active
+branch.
 
 ## 2. Incomplete combinational assignment (`ASG-04`, `CLK-05`)
 
