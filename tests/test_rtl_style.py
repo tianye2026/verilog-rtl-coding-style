@@ -114,6 +114,21 @@ class StyleTests(unittest.TestCase):
             [],
         )
 
+    def test_complex_assign_ternary(self):
+        self.assertEqual(
+            findings("wire b;\nwire c;\nwire d;\nwire e;\nassign y = a ? b : (c ? d : e);"),
+            [],
+        )
+        self.assertEqual(
+            findings(
+                "wire b;\nwire c;\nwire d;\nwire e;\nwire f;\nwire g;\n"
+                "assign y = a ? b :\n"
+                "           c ? d :\n"
+                "           e ? f : g;"
+            ),
+            [("ASG-05", "MUST")],
+        )
+
     def test_missing_path_with_valid_input(self):
         result = subprocess.run([sys.executable, "-B", checker.__file__, "--strict",
                                  str(ROOT / "examples"), str(ROOT / "missing_input.v")],

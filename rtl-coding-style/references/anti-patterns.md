@@ -120,3 +120,34 @@ generate
     end
 endgenerate
 ```
+
+## 7. Complex combinational logic in `assign` (`ASG-05`)
+
+Combinational logic with **>= 3 decision conditions** (such as >= 3 ternary `?:` branches or >= 3 combined condition checks) MUST be written in an `always @ *` block rather than `assign`.
+
+```verilog
+// BAD: 3 decision conditions chained inside assign
+assign out_dat = (sel_a == 1'b1) ? dat_a :
+                 (sel_b == 1'b1) ? dat_b :
+                 (sel_c == 1'b1) ? dat_c : dat_d;
+
+// GOOD: move complex combinational logic into always @ *
+always @ * begin
+    if (sel_a == 1'b1) begin
+        out_dat = dat_a;
+    end
+    else begin
+        if (sel_b == 1'b1) begin
+            out_dat = dat_b;
+        end
+        else begin
+            if (sel_c == 1'b1) begin
+                out_dat = dat_c;
+            end
+            else begin
+                out_dat = dat_d;
+            end
+        end
+    end
+end
+```

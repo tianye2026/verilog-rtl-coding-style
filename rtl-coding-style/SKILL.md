@@ -99,7 +99,7 @@ for Bad vs. Good examples):
      (`CLK-05`). Prefer the team's explicit final `else` style, with the
      default value assigned there. A leading default assignment is also legal
      when it is clearer.
-   - Keep `assign` simple (renaming, `$signed`/`$unsigned`, wire tie-off).
+   - Keep `assign` simple (renaming, `$signed`/`$unsigned`, wire tie-off). Combinational logic with **>= 3 decision conditions** (e.g., >= 3 ternary `?:` branches or >= 3 combined condition checks) is considered complex and MUST be written in an `always @ *` block (`ASG-05`).
    - Group signals with the same conditions, priority, and logic in one
      `always` block. Separate signals whose conditions or logic differ. If an
      `always` assigns multiple variables, every path MUST assign all of them

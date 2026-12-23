@@ -44,6 +44,7 @@ AUTOMATED_RULES: Dict[str, str] = {
     "IMP-06": "Module input/output ports must be unsigned",
     "IMP-08": "No TODO/FIXME/TBD placeholder stubs",
     "ASG-01": "No signal initialization at declaration",
+    "ASG-05": "Complex combinational logic (>= 3 conditions) must use always @ * (script flags >= 3 ternary ?: in assign; complex boolean checks stay manual)",
     "ASG-09": "No 'x or 'z logic literals",
     "EXP-03": "No 'casex' statements",
     "EXP-04": "Every 'case'/'casez' has a 'default:' branch",
@@ -74,7 +75,6 @@ MANUAL_OR_EDA_RULES: Dict[str, str] = {
     "ASG-02": "Sequential always uses non-blocking '<=' only",
     "ASG-03": "Combinational always and assign use blocking '=' only",
     "ASG-04": "Combinational outputs are assigned on every path (no latch)",
-    "ASG-05": "Keep assign simple (renaming / casting only)",
     "ASG-06": "No mixed blocking & non-blocking on the same signal",
     "ASG-07": "Group signals with the same conditions and logic; separate different groups",
     "ASG-08": "Multi-variable always assigns ALL targets in every branch",
@@ -510,6 +510,25 @@ def check_file(filepath: Path, max_line_len: int = 80) -> List[Finding]:
             "MUST", "SYN-01", "no-assign-delay",
             "Do not use delays ('#') in continuous 'assign' statements.",
         ))
+
+    # Complex assign heuristic: >= 3 ternary '?:' conditions in one assign statement (ASG-05)
+    assign_stmt_re = re.compile(r"\bassign\b([^;]*);")
+    for match in assign_stmt_re.finditer(code):
+        stmt_body = match.group(1)
+        # Count ternary '?' operators (exclude '?' inside sized base literals like 4'b10?1 just in case)
+        cleaned_body = re.sub(r"\d*'[sS]?[bBhHoOdD]\s*[0-9a-fA-F_xXzZ?]+", "", stmt_body)
+        ternary_count = cleaned_body.count("?")
+        if ternary_count >= 3:
+            findings.append(
+                Finding(
+                    path_str,
+                    code.count("\n", 0, match.start()) + 1,
+                    "MUST",
+                    "ASG-05",
+                    "complex-assign",
+                    f"Continuous 'assign' has {ternary_count} ternary '?:' conditions (>= 3); move complex combinational logic into an 'always @ *' block.",
+                )
+            )
 
     for idx, cline in enumerate(code_lines, start=1):
         stripped = cline.strip()

@@ -68,7 +68,7 @@ python rtl-coding-style/scripts/check_rtl_style.py --coverage
 | **命名与文件** | 单文件单模块且全小写同名；IP 子模块带统一前缀；参数/块标签大写，信号小写且不以数字结尾 |
 | **注释与文件头** | 代码/注释/文件头纯 ASCII 英文，仅用 `//`；包含标准文件头（`Referenced Submodules` 按需填写） |
 | **分支与防锁存器** | 过程块推荐在 `else` 内嵌套 `if...else` 表达优先级（`else if` 合法但非团队推荐），禁止重叠独立 `if`；`generate-if` 仅允许互斥、完整且单驱动安全的参数分支；组合逻辑须全路径赋值 |
-| **时序与结构** | 时序 `<=`、组合 `=`；同条件逻辑可同块分组且多变量块每分支全赋值；计数器比较用 `>=`/`<=`；三段式 FSM |
+| **时序与结构** | 时序 `<=`、组合 `=`；判断条件 `>= 3` 个的复杂组合逻辑须用 `always @ *` 实现（`assign` 仅用于简单逻辑/重命名）；同条件逻辑可同块分组且多变量块每分支全赋值；计数器用 `>=`/`<=`；三段式 FSM |
 | **边界与架构** | 模块端口必须无符号（内部用 `$signed`/`$unsigned` 转换）；参数分支用 `generate`；含 IP / SRAM Wrapper / Harden 交付规范 |
 
 完整规则表见 [coding-rules.md](./rtl-coding-style/references/coding-rules.md)，核心指令见 [SKILL.md](./rtl-coding-style/SKILL.md)（[中文阅读版](./docs/SKILL.zh-CN.md)），高频踩坑对照见 [anti-patterns.md](./rtl-coding-style/references/anti-patterns.md)。

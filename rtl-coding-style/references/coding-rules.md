@@ -99,7 +99,7 @@ Severity levels:
 | `ASG-02` | MUST | Sequential `always` blocks MUST use non-blocking assignments (`<=`). Omitting `else` is permitted and represents holding the previous value. |
 | `ASG-03` | MUST | Combinational `always` blocks and `assign` statements MUST use blocking assignments (`=`). |
 | `ASG-04` | MUST | Combinational logic MUST assign every output on every path. Use a final `else` branch or a leading default assignment; incomplete paths that infer latches are forbidden. |
-| `ASG-05` | MUST / RECOMMENDED | Do not implement complex logic inside `assign` statements; prefer using `assign` only for renaming (or direct `$signed`/`$unsigned` casting). |
+| `ASG-05` | MUST / RECOMMENDED | Do not implement complex combinational logic inside `assign` statements: combinational logic with **>= 3 decision conditions** (e.g., >= 3 ternary `?:` branches or >= 3 combined condition checks) is considered complex and MUST be implemented in an `always @ *` block; prefer using `assign` only for renaming, wire tie-offs, or direct `$signed`/`$unsigned` casting. |
 | `ASG-06` | MUST | Never assign the same signal using both blocking (`=`) and non-blocking (`<=`) assignments. |
 | `ASG-07` | RECOMMENDED | Group signals with the same conditions, priority, and logic in one `always` block; separate signals whose conditions or logic differ. |
 | `ASG-08` | MUST | If a single `always` block assigns multiple variables, **every `begin-end` block** inside that `always` MUST assign all of those variables simultaneously. |
